@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Moral Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0 1rem;
+    }
+    header, footer {
+      padding: 1rem 0;
+    }
+    nav a {
+      margin-right: 1rem;
+    }
+    .message {
+      background: #839ce0;
+      border: 1px solid #99aaff;
+      padding: 0.5rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    th, td {
+      border: 1px solid #db7676;
+      background: solid pink;
+      padding: 0.5rem;
+      text-align: left;
+    }
+    .btn {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid #444;
+      border-radius: 3px;
+      background: #eee;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #4caf50;
+      color: white;
+      border-color: #4caf50;
+    }
+    .btn-destroy {
+      background: #f44336;
+      color: white;
+      border-color: #f44336;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Store of totally morally not dubious products</h1>
+    <nav>
+      <a href="/">Products</a>
+      <a href="/cart">Cart (<%= cartCount %>)</a>
+    </nav>
+  </header>
+
+  <% if (message) { %>
+    <div class="message"><%= message %></div>
+  <% } %>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> Store of totally morally not dubious products</p>
+  </footer>
+</body>
+</html>

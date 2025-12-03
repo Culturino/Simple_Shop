@@ -1,0 +1,30 @@
+
+<h2>Products</h2>
+
+<% if (products.length === 0) { %>
+  <p>No products available.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Add to cart</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach(function (product) { %>
+        <tr>
+          <td><%= product.name %></td>
+          <td>$<%= product.price.toFixed(2) %></td>
+          <td>
+            <form method="POST" action="/add-to-cart" style="display:inline;">
+              <input type="hidden" name="productId" value="<%= product.id %>" />
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

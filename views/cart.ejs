@@ -1,0 +1,48 @@
+<h2> Your Cart </h2>
+
+<% if (cart.length === 0) { %>
+  <p>Your cart is empty.</p>
+<% } else {%> 
+  <table>
+    <thead>
+      <tr>
+        <th>id</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% let total = 0; %>
+      <% cart.forEach(function (item, index) { %> 
+        <%total += Number(item.price); %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= item.name %></td>
+          <td>$<%= Number(item.price).toFixed(2) %></td>
+          <td>
+            <form method="POST" action="/cart/remove" style="display:inline;">
+              <input type="hidden" name="index" value="<%= index %>" />
+              <button type="submit" class="btn btn-destroy">REMOVE</button>
+            </form> 
+          </td>
+        </tr>
+      <% }); %>
+      <tr>
+        <td colspan="2"><strong>TOTAL</strong></td>
+        <td colspan="2"><strong>$<%= total.toFixed(2) %></strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <form method="POST" action="/cart/clear" style="display:inline;">
+    <button type="submit" class="btn">Clear cart</button>
+  </form>
+
+  <form method="POST" action="/cart/checkout" style="display:inline; margin-left: 0.5rem;">
+    <button type="submit" class="btn btn-primary">Checkout</button>
+  </form>
+
+  
+<% } %>
+
